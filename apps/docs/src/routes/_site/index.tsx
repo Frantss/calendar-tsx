@@ -3,6 +3,9 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
 
 export const Route = createFileRoute('/_site/')({
+  head: () => ({
+    links: [{ rel: 'canonical', href: 'https://calendar-tsx.frantss.uy/' }],
+  }),
   component: Home,
 });
 

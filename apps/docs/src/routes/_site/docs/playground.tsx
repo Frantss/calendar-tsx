@@ -37,7 +37,10 @@ import type { PlaygroundView } from '@/playground/views';
 import { createPlaygroundViews } from '@/playground/views';
 
 export const Route = createFileRoute('/_site/docs/playground')({
-  head: () => ({ meta: [{ title: 'Playground · calendar-tsx' }] }),
+  head: () => ({
+    meta: [{ title: 'Playground · calendar-tsx' }],
+    links: [{ rel: 'canonical', href: 'https://calendar-tsx.frantss.uy/docs/playground' }],
+  }),
   component: Playground,
 });
 

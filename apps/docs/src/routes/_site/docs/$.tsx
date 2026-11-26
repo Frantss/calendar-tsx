@@ -17,9 +17,22 @@ export const Route = createFileRoute('/_site/docs/$')({
     await docs.getPage(data.path)?.preload();
     return data;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData ? [{ property: 'og:image', content: loaderData.imageUrl }] : [],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ name: 'robots', content: 'noindex' }] };
+    }
+
+    const canonicalUrl = new URL(loaderData.url, 'https://calendar-tsx.frantss.uy').href;
+
+    return {
+      meta: [
+        { title: `${loaderData.title} · calendar-tsx` },
+        ...(loaderData.description ? [{ name: 'description', content: loaderData.description }] : []),
+        { property: 'og:image', content: loaderData.imageUrl },
+      ],
+      links: [{ rel: 'canonical', href: canonicalUrl }],
+    };
+  },
 });
 
 const serverLoader = createServerFn({
@@ -32,6 +45,9 @@ const serverLoader = createServerFn({
 
     return {
       path: page.path,
+      url: page.url,
+      title: page.data.title,
+      description: page.data.description,
       markdownUrl: getPageMarkdownUrl(page).url,
       imageUrl: getPageImageUrl(page).url,
       pageTree: await source.serializePageTree(source.getPageTree()),
