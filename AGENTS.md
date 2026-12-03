@@ -31,9 +31,11 @@
 ## Proposing solutions
 
 - Propose at least two viable approaches.
+- Name every approach, including rejected ones, **Approach A**, **Approach B**, and so on. Refer to an approach only by its name. Write the points inside an approach as bullets.
 - For each viable approach, state how the change can be verified once implemented.
 - For each viable approach, state the **risks** it poses and how to mitigate them.
 - Briefly state rejected approaches.
+- Recommend one approach and state why.
 - When only one viable approach exists, present that approach without manufacturing alternatives. Still explain verification and risks, and check the approach against our coding standards.
 - Check your proposal against our [coding standards](#coding-standards).
 
