@@ -4,3 +4,6 @@ dist
 .DS_Store
 storybook-static
 .vitest
+.cloudflare
+.dev.vars
+.dev.vars.*

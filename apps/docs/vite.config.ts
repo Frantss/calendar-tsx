@@ -1,10 +1,10 @@
 import { fileURLToPath } from 'node:url';
+import { cloudflare } from '@cloudflare/vite-plugin';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
-import { nitro } from 'nitro/vite';
-import { defineConfig } from 'vite-plus';
+import { defineConfig, lazyPlugins } from 'vite-plus';
 import { base } from '../../vite.config';
 
 export default defineConfig(({ command, isPreview }) => ({
@@ -15,7 +15,8 @@ export default defineConfig(({ command, isPreview }) => ({
   ssr: {
     noExternal: ['@frantss/fumadocs-theme'],
   },
-  plugins: [
+  plugins: lazyPlugins(() => [
+    cloudflare({ viteEnvironment: { name: 'ssr' } }),
     fumadocsMdx(),
     tailwindcss(),
     tanstackStart({
@@ -29,9 +30,7 @@ export default defineConfig(({ command, isPreview }) => ({
       },
     }),
     react(),
-    // no preset: nitro detects the host at build time, and falls back to a node server
-    nitro(),
-  ],
+  ]),
   resolve: {
     tsconfigPaths: true,
     alias: [
