@@ -13,6 +13,7 @@ export default defineConfig(({ command, isPreview }) => ({
     port: 3000,
   },
   ssr: {
+    optimizeDeps: { include: ['fumadocs-mdx/runtime/macro'] },
     noExternal: ['@frantss/fumadocs-theme'],
   },
   plugins: lazyPlugins(() => [
