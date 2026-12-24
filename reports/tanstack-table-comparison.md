@@ -10,7 +10,7 @@ out of alpha). Paths under `packages/table-core/src`. calendar-tsx at 723a6ec.
 - **v8:** 15 built-ins always bundled, in a fixed array whose order encodes dependencies; custom features append via
   `_features: [...]`; types extended by global declaration merging, so every API is visible on every table.
 - **v9:** consumer passes `features: tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel(),
-sortFns: {...} })`. Only the six core features are implicit. Object-key order is registration order. Types come from
+  sortFns: {...} })`. Only the six core features are implicit. Object-key order is registration order. Types come from
   feature maps (`Table_FeatureMap` etc.) filtered by `keyof TFeatures`, so an API exists in the type only when its
   feature is registered. Missing prerequisites are template-literal type errors. Features talk through optional stubs
   (`table.autoResetPageIndex?.()`) rather than imports, which preserves tree-shaking.

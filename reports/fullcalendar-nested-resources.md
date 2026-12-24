@@ -268,9 +268,9 @@ accepted changes to D34 or a proposed API contract.
   from the main checkout, using a temporary JSON copy of this worktree's
   `vite.config.ts` formatting configuration.
 - The standard formatting script did not complete. `pnpm run fix:format
-reports/fullcalendar-nested-resources.md` attempted automatic dependency
+  reports/fullcalendar-nested-resources.md` attempted automatic dependency
   restoration and failed fetching packages: `dns error: failed to lookup address
-information: nodename nor servname provided, or not known`. It was interrupted
+  information: nodename nor servname provided, or not known`. It was interrupted
   with exit 130. Direct Vite+ formatting from this worktree then failed with
   `Cannot find package 'vite-plus'`; running from the main checkout failed writing
   its config cache with `EPERM: operation not permitted`. Direct Oxfmt completed

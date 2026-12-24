@@ -7,19 +7,24 @@ catalogs:
   calendar-tsx:
     typescript: 7.0.2
     publint: 0.3.25
-    vite-plus: 1.0.0
+
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
 
 overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@1.0.0
-  vitest@*: 5.0.1
+  vite@*: 'catalog:'
+  vitest@*: 5.1.2
 
 allowBuilds:
   esbuild: true
   workerd: true
 
 peerDependencyRules:
+  allowAny:
+    - vite
   allowedVersions:
-    vite: 1.0.0
+    vite: '*'
 
 minimumReleaseAgeExclude:
   - '@solidjs/signals@2.0.0-rc.19'

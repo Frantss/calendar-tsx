@@ -12,35 +12,34 @@
     "storybook": "vp run @calendar-tsx/storybook#dev",
     "build:storybook": "vp run @calendar-tsx/storybook#build",
     "test:storybook": "vp run @calendar-tsx/storybook#test",
-    "postbuild": "vp fmt --write",
     "test": "vp run @calendar-tsx/core#test && vp run @calendar-tsx/react#test && vp run @calendar-tsx/solid#test && vp run @calendar-tsx/themes#test && vp run @calendar-tsx/rrule#test && vp run @calendar-tsx/docs#test",
     "check:package": "vp run @calendar-tsx/core#check:package && vp run @calendar-tsx/react#check:package && vp run @calendar-tsx/solid#check:package && vp run @calendar-tsx/themes#check:package && vp run @calendar-tsx/rrule#check:package",
     "check:types": "vp run -r check:types",
     "check:rules": "vp lint --type-aware",
     "check:format": "vp fmt --check",
-    "check": "vp lint --type-aware && vp fmt --check && vp run -r check:types",
-    "check:all": "vp run -w check && vp run -w check:package",
-    "fix:rules": "vp lint --fix --fix-suggestions",
+    "check": "pnpm run check:format && pnpm run check:rules && pnpm run check:types",
+    "fix:rules": "vp lint --fix",
     "fix:format": "vp fmt --write",
-    "fix:all": "vp lint --fix --fix-suggestions && vp fmt --write",
+    "fix:all": "pnpm run fix:rules && pnpm run fix:format",
     "version:add": "changeset add",
     "version:bump": "changeset version",
     "version:release": "changeset version && pnpm install --lockfile-only && vp fmt --write .changeset packages/*/package.json packages/*/CHANGELOG.md pnpm-lock.yaml",
     "publish": "changeset publish",
-    "prepublish": "vp run -w build && vp run -w check:all"
+    "prepublish": "pnpm run verify",
+    "verify": "pnpm run build && pnpm run check && pnpm run test && pnpm run check:package"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
-    "@vitest/browser-playwright": "5.0.1",
-    "@vitest/coverage-v8": "5.0.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "playwright": "1.63.0",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.0.0",
-    "vite-plus": "1.0.0",
-    "vitest": "5.0.1"
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
-  "packageManager": "pnpm@12.5.1"
+  "packageManager": "pnpm@12.15.0"
 }

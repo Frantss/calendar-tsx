@@ -90,6 +90,6 @@ page/API 404s against the preview.
 ```bash
 pnpm install
 pnpm run build
-pnpm run check:all
+pnpm run verify
 pnpm run test
 ```
