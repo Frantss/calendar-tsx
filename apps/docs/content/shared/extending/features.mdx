@@ -140,7 +140,7 @@ The feature also extends the options and API maps and declares `requires: ['inte
 descriptor owns activation, source identity, equality, evaluation, API binding and completion. Targets can be
 non-date values, and callbacks and results keep consumer data. `deps` compare by reference: depend on primitive
 setting fields or stable references. Shared controls have no unrestricted `begin`/`evaluate`. See the
-[public extension fixture](https://github.com/Frantss/calendar-tsx/blob/main/packages/core/tests/types/third-party/public-feature.ts).
+[public extension fixture](https://source.tanstack.com/@frantss/calendar-tsx/blob/main/packages/core/tests/types/third-party/public-feature.ts).
 
 An operation's API returns `Calendar_InteractionStart<'operationKind', TData>`. An active result holds a typed session
 whose `update` takes that operation's target and whose `commit` returns the consumer's proposal type. To take part in
@@ -205,6 +205,6 @@ Third-party layouts add a `Calendar_LayoutInteractionMap` entry, keyed by layout
 Both capabilities receive the decorated model, the actual layout input and the active view settings; the runtime has
 no built-in kind switch. Custom DOM surfaces return their own `Calendar_LayoutPoint` variant. Controlled and external
 owners store semantic snapshots only, and preview geometry derives from the draft and base model. See the
-[public layout fixture](https://github.com/Frantss/calendar-tsx/blob/main/packages/core/tests/types/third-party/public-layout.ts).
+[public layout fixture](https://source.tanstack.com/@frantss/calendar-tsx/blob/main/packages/core/tests/types/third-party/public-layout.ts).
 
 </section>

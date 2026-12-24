@@ -6,7 +6,7 @@
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Frantss/calendar-tsx.git",
+    "url": "git+https://source.tanstack.com/@frantss/calendar-tsx.git",
     "directory": "packages/themes"
   },
   "files": [
