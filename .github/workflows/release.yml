@@ -1,8 +1,6 @@
 name: release
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -129,7 +127,7 @@ jobs:
         run: pnpm run build
 
       - name: Check
-        run: pnpm run check:all
+        run: pnpm run verify
 
       - name: Run tests
         run: pnpm run test
